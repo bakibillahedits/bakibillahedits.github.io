@@ -1,0 +1,29 @@
+/* ---------- working timeline behind the page ---------- */
+#bgtl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;border-radius:0;background:none;opacity:.3}
+body[data-g="day"] #bgtl{opacity:.16}
+
+/* ---------- intro: cut this ---------- */
+.front{gap:22px;padding:16px}
+.front .ask{font:400 clamp(52px,12vw,124px)/1 'Bebas Neue',sans-serif;letter-spacing:.06em;color:#fff4dd;text-shadow:0 0 34px rgba(255,120,80,.55)}
+.front .how{color:#aab2c0;font-size:14px}
+.nle{width:min(860px,96vw);background:#14171d;border:1px solid #2c323d;border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 30px 80px #000}
+.nle .rule{height:24px;background:#1b1f27 repeating-linear-gradient(90deg,#596172 0 1px,transparent 1px 12px) 0 100%/100% 8px no-repeat;font:700 10px 'Courier Prime',monospace;color:#8d96a5;padding:3px 10px}
+.lane{display:grid;grid-template-columns:40px 1fr;align-items:center;border-top:1px solid #252a34;padding:5px 8px 5px 0}
+.lane>b{font:700 11px 'Courier Prime',monospace;color:#8d96a5;text-align:center}
+.lane .bit{height:22px;width:34%;margin-left:28%;border-radius:4px;background:#8a4dbd;font:700 10px 'Courier Prime',monospace;padding:4px 8px;color:#fff}
+.lane .sound{height:34px;border-radius:4px;background:repeating-linear-gradient(90deg,#3ddc97 0 2px,transparent 2px 5px) 0 50%/100% 60% no-repeat,#16372d}
+#cutclip{position:relative;display:block;width:100%;height:88px;border:0;padding:0;background:none;cursor:crosshair;touch-action:manipulation}
+#cutclip .half{position:absolute;top:0;bottom:0;left:0;right:0;border:2px solid #9db4ff;border-radius:6px;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 78px,rgba(0,0,0,.45) 78px 80px),linear-gradient(110deg,#2b4a9b,#3f7f8f 45%,#b8622f);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+#cutclip .half.b{display:none}
+#cutclip .name{position:absolute;left:10px;top:6px;font:700 12px 'Courier Prime',monospace;color:#fff;white-space:nowrap}
+#razor{position:absolute;top:-10px;bottom:-10px;left:50%;width:2px;margin-left:-1px;background:#ff5a47;box-shadow:0 0 14px #ff5a47;pointer-events:none}
+#razor::before{content:"\2702";position:absolute;top:-20px;left:50%;transform:translateX(-50%) rotate(90deg);color:#fff;font-size:20px}
+#cutclip.done #razor{display:none}
+#cutclip.done .half.a{transform:translateX(-12px)}
+#cutclip.done .half.b{display:block;transform:translateX(12px)}
+
+#bgtl{opacity:.2}
+body[data-g="day"] #bgtl{opacity:.12}
+.nle{width:min(860px,100%)}
+header h1,header .lead{text-shadow:0 2px 14px var(--bg),0 0 4px var(--bg)}
+header h1 span{text-shadow:none}

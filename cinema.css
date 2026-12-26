@@ -1,0 +1,32 @@
+/* ---------- custom ticket ---------- */
+.builder{display:grid;grid-template-columns:1fr 340px;gap:34px;max-width:860px;margin:46px auto 0;padding:32px}
+.builder h3{font-size:24px}.hint{color:var(--mute);font-size:13px}
+.lab{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--mute);margin:18px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button,.qty button{border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:8px 14px;font-size:13px}
+.opts button[aria-pressed="true"]{border-color:var(--c1);background:color-mix(in srgb,var(--c1) 22%,transparent)}
+.qty{display:flex;align-items:center;gap:14px}.qty button{width:40px;height:40px;padding:0;font-size:20px}.qty output{font-size:22px;font-weight:700;min-width:30px;text-align:center}
+textarea{width:100%;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--fg);font:14px Poppins,sans-serif;resize:vertical}
+.print{display:flex;flex-direction:column;gap:12px;text-align:center}
+.slip{background:#f5ecd6;color:#231606;padding:24px 22px 30px;font:700 13px/1.7 'Courier Prime',monospace;text-align:left;box-shadow:0 20px 40px rgba(0,0,0,.5);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;animation:feed .45s ease}
+@keyframes feed{from{transform:translateY(-8px)}}
+.slip h4{font:400 28px 'Bebas Neue',sans-serif;letter-spacing:.08em;text-align:center;border-bottom:2px dashed #8d744b;margin-bottom:10px}
+.slip p{display:flex;justify-content:space-between;gap:10px}
+.slip p.total{border-top:2px dashed #8d744b;margin-top:10px;padding-top:8px;font-size:20px}
+.slip small{display:block;font-size:11px;margin-top:8px}
+
+@media(max-width:760px){
+  .tk{flex-direction:column}
+  .tk-main{-webkit-mask:none;mask:none;border-radius:12px 12px 0 0;padding:22px 24px}
+  .tk-stub{-webkit-mask:none;mask:none;width:100%;border-left:0;border-top:3px dashed rgba(60,35,10,.45);border-radius:0 0 12px 12px}
+  .tk ul{grid-template-columns:1fr}
+  .builder{grid-template-columns:1fr;padding:22px}
+  .hall{padding:24px 10px 0}.hall::before,.hall::after{width:12px}.seats{margin:18px -10px 0}
+  .arrow{display:none}.frame{flex-basis:120px}
+  .reel{opacity:.22}
+}
+
+.leader{z-index:0}
+.curtain{z-index:1}
+.valance,.front{z-index:2}
+.testcard{filter:brightness(.6) saturate(.7) sepia(.3)}

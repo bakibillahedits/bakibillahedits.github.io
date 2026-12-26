@@ -1,0 +1,52 @@
+/* ---------- calm backdrop ---------- */
+body{background-image:none}
+#bgtl{opacity:1}
+body[data-g="day"] #bgtl{opacity:.6}
+.reel{opacity:.11}
+
+/* ---------- section labels ---------- */
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--c1);margin-bottom:10px}
+.eyebrow::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+header .eyebrow{justify-content:center}
+
+/* ---------- showreel ---------- */
+.shape{font-size:17px;font-weight:600;margin:26px 0 14px}
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.screens{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.work{position:relative;overflow:hidden;border:0;padding:0;color:#fff;text-align:left;border-radius:18px;background-size:cover;background-position:center;box-shadow:0 24px 50px rgba(0,0,0,.5);transition:transform .35s,box-shadow .35s}
+.work:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 30px rgba(255,150,80,.28)}
+.work.tall{aspect-ratio:9/16;border:6px solid #1c2029;border-radius:30px}
+.work.wide{aspect-ratio:16/9}
+.work::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.82))}
+.work span{position:absolute;left:14px;right:14px;bottom:12px;z-index:1}
+.work b{display:block;font-size:15px;font-weight:600}
+.work small{font-size:12px;color:#cfd3da}
+.work i{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:1;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px)}
+.tint0{background-image:linear-gradient(155deg,#ff7a45,#3a1c5c)}
+.tint1{background-image:linear-gradient(155deg,#1fb6a6,#0d2342)}
+.tint2{background-image:linear-gradient(155deg,#e8456b,#2b1040)}
+.tint3{background-image:linear-gradient(155deg,#f5b02e,#5a1f14)}
+.tint4{background-image:linear-gradient(155deg,#4f7cff,#101a3d)}
+.tint5{background-image:linear-gradient(155deg,#7ad66a,#0c3a3c)}
+.tint6{background-image:linear-gradient(155deg,#b15cff,#1b1147)}
+.tint7{background-image:linear-gradient(155deg,#ff9a5a,#20303f)}
+#player{margin:auto;width:min(900px,92vw);border:1px solid #333a47;border-radius:20px;background:#12151c;color:#fff;padding:22px;text-align:center}
+#player::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}
+#player h3{margin-bottom:14px}
+#vbox{display:grid;place-items:center;min-height:160px;margin-bottom:14px}
+#vbox iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+#vbox iframe.tall{width:auto;height:min(68vh,640px);aspect-ratio:9/16}
+#player .btn{color:#fff}
+/* ---------- ticket icons ---------- */
+.body svg.ico{width:120px;height:74px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 4px}
+.ico .fill{fill:var(--ink);stroke:none}
+.ico .accent{fill:var(--red);stroke:none}
+.ico text{fill:var(--ink);stroke:none;font:700 11px 'Courier Prime',monospace}
+
+@media(max-width:760px){
+  
+  .phones{grid-template-columns:repeat(2,1fr);gap:12px}
+  .screens{grid-template-columns:1fr}
+  .work.tall{border-width:4px;border-radius:22px}
+}
+@media(max-width:760px){header .eyebrow{font-size:11px;letter-spacing:.12em}header .eyebrow::before{display:none}}
