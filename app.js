@@ -1,5 +1,8 @@
 const $ = s => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// phones and tablets get the light version: same page, without the costly background effects
+const lite = matchMedia('(pointer: coarse), (max-width: 900px)').matches;
+if (lite) document.documentElement.classList.add('lite');
 
 function flash() { const f = $('#flash'); if (still) return; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 
@@ -21,4 +24,4 @@ document.querySelectorAll('.grade button').forEach(b => b.onclick = () => {
 });
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')), { threshold: .1 });
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
-addEventListener('scroll', () => { $('#progress').style.transform = `scaleX(${scrollY / (document.body.scrollHeight - innerHeight)})`; }, { passive: true });
+

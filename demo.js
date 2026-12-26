@@ -13,9 +13,9 @@ const mix = (a, b, k) => a + (b - a) * k;
 
 function media(name) {
   const video = document.createElement('video');
-  video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'auto';
+  video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'none';
   video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
-  video.src = `demo-${name}.mp4`;
+  video.src = `demo-${name}${lite ? '-s' : ''}.mp4`;
   video.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
   document.body.append(video);
   const poster = new Image(); poster.src = `demo-${name}.jpg`;
@@ -36,7 +36,12 @@ function badge(label) {
   stage.fillStyle = '#ff3b30'; stage.beginPath(); stage.arc(44, 42, 7, 0, 7); stage.fill();
   stage.font = '700 17px Poppins, sans-serif'; stage.fillStyle = '#fff'; stage.fillText(label, 58, 49);
 }
+let drawn = '';
 function paintHero() {
+  // nothing moves on the raw shot or a paused frame, so do not draw it again
+  const key = mode === 'editing' ? '' : mode + (mode === 'final' ? nature.video.currentTime : nature.poster.complete);
+  if (key && key === drawn) return;
+  drawn = mode === 'final' && nature.video.readyState < 2 ? '' : key;
   if (mode === 'final') {
     if (nature.video.readyState >= 2) stage.drawImage(nature.video, 0, 0, W, H);
     return;
@@ -70,10 +75,14 @@ $('#edit').onclick = () => {
 
 /* ---------- before / after ---------- */
 const before = $('#before').getContext('2d'), after = $('#after').getContext('2d');
+let shown = '';
 function paintCompare() {
   const v = food.video;
   const src = v.readyState >= 2 ? v : food.poster.complete && food.poster.naturalWidth ? food.poster : null;
   if (!src) return;
+  const key = src === v ? v.currentTime : 'poster';
+  if (key === shown) return;
+  shown = key;
   const fw = src.videoWidth || src.naturalWidth, half = (src.videoHeight || src.naturalHeight) / 2;
   before.drawImage(src, 0, 0, fw, half, 0, 0, W, H);
   after.drawImage(src, 0, half, fw, half, 0, 0, W, H);
@@ -127,6 +136,10 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+// fetch the hero film once the page itself has arrived
+addEventListener('load', () => setTimeout(() => { if (mode === 'raw') { nature.video.preload = 'auto'; nature.video.load(); } }, 2500));
+document.fonts.ready.then(() => { drawn = ''; });
 // phones may not decode until a touch: the posters cover that
-[nature, food].forEach(m => { m.poster.onload = () => { paintHero(); paintCompare(); }; });
+[nature, food].forEach(m => { m.poster.onload = () => { drawn = shown = ''; paintHero(); paintCompare(); }; });
+gradedShot.onload = () => { drawn = ''; };
 })();

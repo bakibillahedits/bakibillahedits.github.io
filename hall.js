@@ -42,7 +42,7 @@ function floatDust(now) {
   });
   if (!still) requestAnimationFrame(floatDust);
 }
-requestAnimationFrame(floatDust);
+if (!lite) requestAnimationFrame(floatDust);
 
 /* ---------- showreel: phones for vertical videos, screens for wide ones ---------- */
 const player = $('#player');

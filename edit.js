@@ -9,8 +9,9 @@ const clips = parts.map(([id, name]) => {
   tl.append(b); return [b, el];
 });
 tl.append(head); document.body.append(tl);
-function sizeClips() { clips.forEach(([b, el]) => b.style.flex = el.offsetHeight + ' 1 0'); moveHead(); }
-function moveHead() { head.style.left = `calc(${Math.min(1, scrollY / Math.max(1, document.body.scrollHeight - innerHeight)) * 100}% - 1px)`; }
+let range = 1;
+function sizeClips() { clips.forEach(([b, el]) => b.style.flex = el.offsetHeight + ' 1 0'); range = Math.max(1, document.body.scrollHeight - innerHeight); moveHead(); }
+function moveHead() { head.style.transform = `translateX(${Math.min(1, scrollY / range) * (tl.clientWidth - 2)}px)`; }
 addEventListener('scroll', moveHead, { passive: true });
 addEventListener('resize', sizeClips);
 addEventListener('load', sizeClips);

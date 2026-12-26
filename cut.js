@@ -41,5 +41,5 @@
     for (let x = -off; x < W; x += 12) c.fillRect(x, 0, 1, 5);
     if (!still) requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  if (!lite) requestAnimationFrame(frame);
 })();
