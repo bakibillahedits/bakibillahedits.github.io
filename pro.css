@@ -78,3 +78,72 @@ html.lite .strip{box-shadow:none}
 html.lite .strip .roll span{text-shadow:none}
 html.lite .strip .roll{will-change:transform}
 #playhead{left:0}
+
+/* ticket buttons and the booking box */
+.foot .two{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.foot .two button{border:2px solid var(--ink);padding:9px 16px}
+.foot .two button.extra{background:transparent;color:var(--ink)}
+#book{margin:auto;width:min(360px,90vw);padding:26px 22px 18px;border:1px solid var(--line);border-radius:22px;background:#12151c;color:#fff;text-align:center;box-shadow:0 30px 70px #000}
+#book::backdrop{background:rgba(0,0,0,.78)}
+#book h3{font-size:21px;line-height:1.3}
+#book .what{color:#b9bdd2;font-size:14px;margin:6px 0 18px}
+#book .btn{display:block;margin-bottom:10px}
+#book .btn.ghost{color:#fff;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
+#book .addr{font-size:12px;color:#b9bdd2;word-break:break-all}
+#book .shut{background:none;border:0;color:#aab2c0;text-decoration:underline;font-size:13px;margin-top:12px}
+
+/* WhatsApp and Gmail rows */
+.send{display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;color:#fff;background:linear-gradient(160deg,#222835,#171b24);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px 16px;margin-bottom:10px;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.send b{flex:none;width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center}
+.send b svg{width:28px;height:28px}
+.send span{flex:1;font-weight:600;font-size:15px;line-height:1.35}
+.send small{display:block;font:400 12px Poppins,sans-serif;color:#aab2c0}
+.send em{font-style:normal;font-size:24px;color:#8d96a5}
+
+/* the customise page */
+#studio{margin:0;padding:0;border:0;width:100%;max-width:100%;height:100%;max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--fg)}
+#studio[open]{animation:rise .28s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+#studio header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:12px 16px;text-align:left;background:var(--bg);border-bottom:1px solid var(--line)}
+#studio header button{border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600}
+#studio header b{font-size:16px}
+#studio>div{padding:0 14px 40px}
+#studio .builder{margin:18px auto 0}
+body:has(#studio[open]){overflow:hidden}
+
+/* ---------- the last scene: contact ---------- */
+#contact .end{position:relative;overflow:hidden;padding:64px 22px 46px;border:1px solid rgba(255,190,120,.22);background:radial-gradient(90% 55% at 50% 0,rgba(255,140,60,.2),transparent 70%),linear-gradient(180deg,#14161d,#090a0f)}
+#contact .end::before,#contact .end::after{content:"";position:absolute;left:0;right:0;height:11px;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Crect x='5' width='12' height='11' rx='3' fill='%23d8c3a0'/%3E%3C/svg%3E") repeat-x}
+#contact .end::before{top:12px}#contact .end::after{bottom:12px}
+#contact h2{font-size:clamp(32px,5vw,54px);line-height:1.12}
+#contact h2 span{display:block;background:linear-gradient(100deg,#ffd27a,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#contact .sub{max-width:440px;margin:12px auto 30px}
+.how3{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:0 auto 30px;text-align:left}
+.how3 li{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.how3 b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 20px 'Bebas Neue',sans-serif;color:var(--c1);border:1px solid var(--c1)}
+.how3 span{font-size:14px;font-weight:600;line-height:1.35}
+.how3 small{display:block;font-size:12px;font-weight:400;color:#aab2c0}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:auto}
+.ways .send{margin:0;min-width:0}.ways .send span{min-width:0}.ways .send small{overflow-wrap:anywhere}
+.clock{margin-top:16px;font:700 12px 'Courier Prime',monospace;color:#aab2c0}
+.prof{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:7px 18px 7px 7px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)}
+.prof i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:#1dbf73;color:#fff}
+@media(max-width:760px){
+  .how3,.ways{grid-template-columns:1fr}
+  #contact .end{padding:52px 16px 40px}
+}
+
+/* ---------- intro, and the page arriving after it ---------- */
+#intro{position:fixed;inset:0;z-index:100;background:#0a0c10;cursor:pointer}
+#intro canvas{display:block;width:100%;height:100%;border-radius:0;background:none}
+html.intro-on nav.wrap,html.intro-on header>*{opacity:0}
+html.arrive nav.wrap{animation:in-down 1.2s cubic-bezier(.22,1,.36,1) .3s both}
+html.arrive header>*{animation:in-up 1.5s cubic-bezier(.22,1,.36,1) .12s both}
+html.arrive header>:nth-child(2){animation-delay:.18s}
+html.arrive header>:nth-child(3){animation-delay:.24s}
+html.arrive header>:nth-child(4){animation-delay:.3s}
+@keyframes in-down{from{opacity:0;transform:translateY(-40px)}}
+@keyframes in-up{from{opacity:0;transform:scale(.84)}}
+
+/* nothing behind the intro is drawn while it plays */
+html.intro-on:not(.intro-ready) body>*:not(#intro){visibility:hidden}

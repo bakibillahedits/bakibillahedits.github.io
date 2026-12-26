@@ -1,20 +1,3 @@
-/* ---------- intro: cut this ---------- */
-(function () {
-  const clip = $('#cutclip'), razor = $('#razor');
-  const pos = e => { const r = clip.getBoundingClientRect(); return Math.max(8, Math.min(92, (e.clientX - r.left) / r.width * 100)); };
-  clip.onpointermove = e => { if (!clip.classList.contains('done')) razor.style.left = pos(e) + '%'; };
-  clip.onclick = e => {
-    if (clip.classList.contains('done')) return;
-    const x = e.detail ? pos(e) : 50; // keyboard press cuts in the middle
-    clip.querySelector('.a').style.right = (100 - x) + '%';
-    clip.querySelector('.b').style.left = x + '%';
-    clip.classList.add('done');
-    flash();
-    setTimeout(() => $('#intro').classList.add('open'), 450);
-    setTimeout(enter, 1500);
-  };
-})();
-
 /* ---------- quiet backdrop: thin audio waves and a timecode ruler ---------- */
 (function () {
   const cv = document.createElement('canvas');

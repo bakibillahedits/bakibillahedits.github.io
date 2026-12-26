@@ -14,20 +14,11 @@ if (S) {
     foot.querySelector('.price').textContent = '$' + S.prices[k];
     foot.querySelector('span').textContent = S.delivery[k];
   });
-  const wa = $('#contact a[href*="wa.me"]'), em = $('#contact a[href^="mailto"]');
-  wa.href = 'https://wa.me/' + WA; wa.textContent = 'WhatsApp ' + S.whatsappShown;
-  em.href = 'mailto:' + MAIL; em.textContent = MAIL;
   $('#reels .more a').href = S.drive;
   const links = Object.entries(S.profiles || {}).filter(([, url]) => url);
-  if (links.length) $('#profiles').replaceChildren(...links.map(([name, url]) => Object.assign(document.createElement('a'), { href: url, textContent: name, target: '_blank', rel: 'noopener', className: 'btn ghost' })));
+  if (links.length) $('#profiles').replaceChildren(...links.map(([name, url]) => Object.assign(document.createElement('a'), { href: url, innerHTML: '<i>' + name.slice(0, 2).toLowerCase() + '</i>' + name, target: '_blank', rel: 'noopener', className: 'prof' })));
   else $('#find').remove();
 }
-/* ---------- intro (the cut itself is in cut.js) ---------- */
-const intro = $('#intro');
-let seen = false; try { seen = sessionStorage.getItem('seen'); } catch (e) {}
-function enter() { intro.classList.add('gone'); try { sessionStorage.setItem('seen', 1); } catch (e) {} }
-if (seen || still) intro.classList.add('gone');
-$('#skip').onclick = enter;
 /* ---------- light: dust in the beams and a follow spot ---------- */
 addEventListener('pointermove', e => { const s = $('#spot').style; s.setProperty('--x', e.clientX + 'px'); s.setProperty('--y', e.clientY + 'px'); }, { passive: true });
 const dust = $('#dust'), dc = dust.getContext('2d');
@@ -65,6 +56,12 @@ REELS.forEach((r, i) => {
 if (!REELS.length) $('#reels .sub').textContent = 'My samples are in the Drive folder below.';
 player.onclose = () => { $('#vbox').innerHTML = ''; };
 player.onclick = e => { if (e.target === player) player.close(); };
+function setMail(a, subject, body) {
+  const q = encodeURIComponent;
+  if (lite) a.href = 'mailto:' + MAIL + '?subject=' + q(subject) + '&body=' + q(body);
+  else { a.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + q(MAIL) + '&su=' + q(subject) + '&body=' + q(body); a.target = '_blank'; a.rel = 'noopener'; }
+}
+
 /* ---------- print your own ticket ---------- */
 const TYPES = { reel: ['Reel or Short', 20], motion: ['Motion graphics reel', 45], youtube: ['YouTube video, 10 min or shorter', 80], promo: ['Product promo, 60 sec or shorter', 60], logo: ['Logo animation', 30] };
 if (S) Object.entries(TYPES).forEach(([k, v]) => v[1] = S.prices[k]);
@@ -103,11 +100,81 @@ function render() {
     const note = $('#msg').value.trim();
     const text = ['Hi Baki, here is my ticket:', ...lines.map(([a, b]) => `${a}: $${b}`), `Estimate: $${total}`, note && `Notes: ${note}`].filter(Boolean).join('\n');
     $('#wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
-    $('#mail').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Video editing ticket') + '&body=' + encodeURIComponent(text);
+    setMail($('#mail'), 'Video editing ticket', text);
   }
 }
 $('#minus').onclick = () => { order.qty = Math.max(1, order.qty - 1); render(); };
 $('#plus').onclick = () => { order.qty = Math.min(30, order.qty + 1); render(); };
 $('#msg').oninput = render;
-document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { order.type = b.dataset.pick; render(); flash(); $('#builder').scrollIntoView({ behavior: 'smooth' }); });
+/* ticket buttons: book straight away, or add extras first */
+const ICON = {
+  wa: '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#25d366" d="M16 2a14 14 0 0 0-12 21.2L2 30l7-1.9A14 14 0 1 0 16 2z"/><path fill="#fff" d="M12.3 9.2c-.4-.8-.8-.8-1.2-.8h-1c-.4 0-.9.1-1.4.7-.5.500-1.8 1.800-1.8 4.3s1.8 5 2.1 5.300c.3.400 3.600 5.700 8.900 7.800 4.400 1.700 5.300 1.400 6.200 1.300 1-.1 3.100-1.300 3.500-2.500.4-1.200.4-2.3.3-2.500-.1-.2-.5-.4-1-.6l-3.500-1.7c-.5-.2-.8-.3-1.2.3-.4.500-1.300 1.700-1.600 2-.3.400-.6.400-1.1.1-.5-.2-2.200-.8-4.100-2.600-1.500-1.300-2.500-3-2.800-3.500-.3-.5 0-.8.2-1l.8-.9c.2-.3.3-.5.5-.9.2-.3.1-.6 0-.9z" transform="translate(16 16) scale(.74) translate(-17.500 -17.500)"/></svg>',
+  mail: '<svg viewBox="0 -2 48 40" aria-hidden="true"><path fill="#4285f4" d="M3 36h8V16L0 8v25a3 3 0 0 0 3 3z"/><path fill="#34a853" d="M37 36h8a3 3 0 0 0 3-3V8l-11 8z"/><path fill="#fbbc04" d="M37 3v13l11-8V5c0-4-4.500-6.200-7.600-3.800z"/><path fill="#ea4335" d="M11 16V3l13 9.700L37 3v13l-13 9.700z"/><path fill="#c5221f" d="M0 5v3l11 8V3L7.600 1.200C4.500-1.2 0 1 0 5z"/></svg>'
+};
+const row = (kind, title, small) => `<b>${ICON[kind]}</b><span>${title}<small>${small}</small></span><em>&#8250;</em>`;
+const book = document.createElement('dialog');
+book.id = 'book';
+book.innerHTML = '<h3></h3><p class="what"></p><a class="send" id="bwa" target="_blank" rel="noopener"></a><a class="send" id="bmail"></a><p class="addr"></p><button type="button" class="shut">Close</button>';
+document.body.append(book);
+$('#bwa').innerHTML = row('wa', 'WhatsApp', 'Chat with me directly');
+$('#bmail').innerHTML = row('mail', 'Gmail', 'Send me an email');
+[['#wa', 'wa', 'Send on WhatsApp', 'Your ticket is filled in'], ['#mail', 'mail', 'Send with Gmail', 'Your ticket is filled in']].forEach(([id, kind, a, b]) => { $(id).className = 'send'; $(id).innerHTML = row(kind, a, b); });
+book.querySelector('.addr').textContent = 'Or write to ' + MAIL;
+book.querySelector('.shut').onclick = () => book.close();
+book.onclick = e => { if (e.target === book) book.close(); };
+function openBook(k) {
+  const [name, price] = TYPES[k];
+  const text = ['Hi Baki, I want to book: ' + name, 'Starting price: $' + price, 'My footage, style and deadline: '].join('\n');
+  book.querySelector('h3').textContent = name;
+  book.querySelector('.what').textContent = 'From $' + price + '. Where should we talk?';
+  $('#bwa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+  setMail($('#bmail'), 'Booking: ' + name, text);
+  book.showModal();
+}
+document.querySelectorAll('[data-pick]').forEach(b => {
+  const k = b.dataset.pick;
+  const more = Object.assign(document.createElement('button'), { className: 'extra', textContent: k === 'logo' ? 'Add details' : 'Add extras' });
+  more.onclick = () => { order.type = k; render(); openStudio(); };
+  const two = Object.assign(document.createElement('div'), { className: 'two' });
+  b.replaceWith(two); two.append(b, more);
+  b.onclick = () => openBook(k);
+});
+
+/* "Add extras" opens the order builder as a page of its own */
+const studio = document.createElement('dialog');
+studio.id = 'studio';
+studio.innerHTML = '<header><button type="button">&#8592; Back</button><b>Customise your order</b></header><div></div>';
+document.body.append(studio);
+const builder = $('#builder'), home = document.createElement('div');
+function openStudio() {
+  home.style.height = builder.offsetHeight + 'px';
+  builder.replaceWith(home);
+  builder.classList.add('show');
+  studio.lastElementChild.append(builder);
+  studio.showModal();
+  studio.scrollTop = 0;
+  try { history.pushState({ studio: true }, ''); } catch (e) {}
+}
+// put the builder back where it was; safe to call more than once
+function closeStudio() {
+  if (studio.open) studio.close();
+  if (home.isConnected) home.replaceWith(builder);
+  if (history.state && history.state.studio) history.back();
+}
+studio.querySelector('button').onclick = closeStudio;
+studio.onclose = closeStudio;
+studio.oncancel = e => { e.preventDefault(); closeStudio(); };
+addEventListener('popstate', () => { if (home.isConnected) closeStudio(); });   // the phone's back button
 render();
+
+/* ---------- contact: the last scene ---------- */
+const shown = S ? S.whatsappShown : '+880 1303-946873';
+$('#cwa').href = 'https://wa.me/' + WA;
+$('#cwa').innerHTML = row('wa', 'WhatsApp', shown);
+setMail($('#cmail'), 'Video editing', 'Hi Baki, ');
+$('#cmail').innerHTML = row('mail', 'Gmail', MAIL);
+// clients abroad can see what time it is for me
+function tick() {
+  try { $('#clock').textContent = 'My local time in Bangladesh: ' + new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Dhaka' }).format(new Date()); $('#clock').hidden = false; } catch (e) {}
+}
+tick(); setInterval(tick, 30000);

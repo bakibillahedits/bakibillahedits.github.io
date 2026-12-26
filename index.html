@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101318'/%3E%3Cpath d='M11 8l14 8-14 8z' fill='%23ff8a45'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Bebas+Neue&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="demo-graded.jpg">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="cinema.css">
 <link rel="stylesheet" href="edit.css">
@@ -17,21 +18,7 @@
 <link rel="stylesheet" href="pro.css">
 </head>
 <body>
-<div id="intro" role="dialog" aria-label="Intro">
-  <div class="shutter top"></div><div class="shutter bottom"></div>
-  <div class="front">
-    <p class="pname">PROJECT: your_video.prproj</p>
-    <p class="ask">CUT THIS</p>
-    <div class="nle">
-      <div class="rule">00:00:00</div>
-      <div class="lane"><b>V2</b><div class="bit">TITLE</div></div>
-      <div class="lane"><b>V1</b><button id="cutclip" aria-label="Cut this clip to open the site"><span class="half a"><span class="name">raw_take_01.mp4</span></span><span class="half b"></span><i id="razor"></i></button></div>
-      <div class="lane"><b>A1</b><div class="sound"></div></div>
-    </div>
-    <p class="how">Click or tap the clip to cut it.</p>
-    <button class="skip" id="skip">Skip intro</button>
-  </div>
-</div>
+<div id="intro" aria-hidden="true"><canvas></canvas></div>
 <div id="flash"></div>
 
 <div class="lights" aria-hidden="true"><i class="beam b1"></i><i class="beam b2"></i></div>
@@ -159,15 +146,21 @@
 <section class="wrap" id="contact">
   <div class="end rv">
     <p class="fin">To be continued</p>
-    <h2>The next scene is your video.</h2>
+    <h2>The next scene is <span>your video.</span></h2>
     <p class="sub">Send me the footage, one video you like, and your deadline.</p>
-    <div class="cta">
-      <a class="btn main" href="https://wa.me/8801303946873" target="_blank" rel="noopener">WhatsApp +880 1303-946873</a>
-      <a class="btn ghost" href="mailto:bakibillahedits@gmail.com">bakibillahedits@gmail.com</a>
+    <ol class="how3">
+      <li><b>1</b><span>You send the footage<small>A Drive link is fine</small></span></li>
+      <li><b>2</b><span>I confirm price and date<small>In writing, before I start</small></span></li>
+      <li><b>3</b><span>You get the finished video<small>Ready to post</small></span></li>
+    </ol>
+    <div class="ways">
+      <a class="send" id="cwa" href="https://wa.me/8801303946873" target="_blank" rel="noopener">WhatsApp +880 1303-946873</a>
+      <a class="send" id="cmail" href="mailto:bakibillahedits@gmail.com">bakibillahedits@gmail.com</a>
     </div>
+    <p class="clock" id="clock" hidden></p>
     <div id="find">
       <p class="find">Find me on</p>
-      <div class="cta" id="profiles"><a class="btn ghost" href="https://www.fiverr.com/bakibillahedits" target="_blank" rel="noopener">Fiverr</a></div>
+      <div class="cta" id="profiles"><a class="prof" href="https://www.fiverr.com/bakibillahedits" target="_blank" rel="noopener"><i>fi</i>Fiverr</a></div>
     </div>
   </div>
 </section>
@@ -185,5 +178,6 @@
 <script src="demo.js"></script>
 <script src="edit.js"></script>
 <script src="cut.js"></script>
+<script src="intro.js"></script>
 </body>
 </html>
