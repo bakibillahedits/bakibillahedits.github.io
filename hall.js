@@ -18,6 +18,9 @@ if (S) {
   wa.href = 'https://wa.me/' + WA; wa.textContent = 'WhatsApp ' + S.whatsappShown;
   em.href = 'mailto:' + MAIL; em.textContent = MAIL;
   $('#reels .more a').href = S.drive;
+  const links = Object.entries(S.profiles || {}).filter(([, url]) => url);
+  if (links.length) $('#profiles').replaceChildren(...links.map(([name, url]) => Object.assign(document.createElement('a'), { href: url, textContent: name, target: '_blank', rel: 'noopener', className: 'btn ghost' })));
+  else $('#find').remove();
 }
 /* ---------- intro (the cut itself is in cut.js) ---------- */
 const intro = $('#intro');
@@ -63,7 +66,7 @@ if (!REELS.length) $('#reels .sub').textContent = 'My samples are in the Drive f
 player.onclose = () => { $('#vbox').innerHTML = ''; };
 player.onclick = e => { if (e.target === player) player.close(); };
 /* ---------- print your own ticket ---------- */
-const TYPES = { reel: ['Reel or Short', 20], motion: ['Motion graphics reel', 45], youtube: ['YouTube video, up to 10 min', 80], promo: ['Product promo, up to 60 sec', 60], logo: ['Logo animation', 30] };
+const TYPES = { reel: ['Reel or Short', 20], motion: ['Motion graphics reel', 45], youtube: ['YouTube video, 10 min or shorter', 80], promo: ['Product promo, 60 sec or shorter', 60], logo: ['Logo animation', 30] };
 if (S) Object.entries(TYPES).forEach(([k, v]) => v[1] = S.prices[k]);
 const EXTRAS = { gfx: ['Motion graphics', 25], grade: ['Colour grade', 10], cut: ['One vertical cut for Shorts', 15] };
 if (S) Object.entries(EXTRAS).forEach(([k, v]) => v[1] = S.extras[k]);
@@ -74,7 +77,7 @@ function chips(box, data, on, click) {
     const b = document.createElement('button');
     b.textContent = box.id === 'extras' ? `${name} +$${price}` : name;
     b.setAttribute('aria-pressed', on(k));
-    b.onclick = () => { click(k); render(); tone(700, .05); };
+    b.onclick = () => { click(k); render(); };
     box.append(b);
   });
 }
@@ -93,7 +96,7 @@ function render() {
   const lines = [[`${order.qty} x ${name}`, price * order.qty], ...[...order.extras].map(k => [`${order.qty} x ${EXTRAS[k][0]}`, EXTRAS[k][1] * order.qty])];
   const total = lines.reduce((s, l) => s + l[1], 0);
   const slip = $('#slip');
-  slip.innerHTML = '<h4>Your ticket</h4>' + lines.map(([a, b]) => `<p><span>${a}</span><span>$${b}</span></p>`).join('') + `<p class="total"><span>Estimate</span><span>$${total}</span></p><small>I confirm the final price and date in writing before I start.</small>`;
+  slip.innerHTML = '<h4>Your ticket</h4>' + lines.map(([a, b]) => `<p><span>${a}</span><span>$${b}</span></p>`).join('') + `<p class="total"><span>Estimate</span><span>$${total}</span></p><small>Starting price. It can change with the amount of raw footage and detail. I confirm the final price and date in writing before I start.</small>`;
   slip.style.animation = 'none'; void slip.offsetWidth; slip.style.animation = '';
   send();
   function send() {

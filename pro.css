@@ -50,3 +50,16 @@ header .eyebrow{justify-content:center}
   .work.tall{border-width:4px;border-radius:22px}
 }
 @media(max-width:760px){header .eyebrow{font-size:11px;letter-spacing:.12em}header .eyebrow::before{display:none}}
+.tools .acts{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+#compare .more .btn{margin:4px}
+
+/* a real negative film strip: holes, frames and words travel together */
+.strip{background:#150d08;border-block:1px solid #3a2415;padding:0;box-shadow:0 22px 44px var(--shadow),inset 0 0 22px rgba(0,0,0,.7)}
+.strip::before{content:"";position:absolute;inset:0;height:auto;z-index:2;pointer-events:none;animation:none;background:linear-gradient(180deg,rgba(255,190,120,.02),rgba(255,214,160,.13) 24%,transparent 46%,transparent 74%,rgba(255,180,100,.07)),linear-gradient(90deg,#000 0,transparent 12%,transparent 88%,#000 100%)}
+.strip::after{display:none}
+.strip .roll{position:relative;padding:27px 0;animation-duration:38s}
+.strip .roll::before,.strip .roll::after{content:"";position:absolute;left:0;right:0;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='13'%3E%3Crect x='5' y='1' width='12' height='11' rx='3' fill='%23d8c3a0'/%3E%3C/svg%3E") repeat-x}
+.strip .roll::before{top:5px}.strip .roll::after{bottom:5px}
+.strip .roll span{position:relative;box-sizing:border-box;width:242px;height:70px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;border:0;border-left:5px solid #150d08;border-right:5px solid #150d08;border-radius:9px;font-size:19px;color:#ffeccd;text-shadow:0 0 12px rgba(255,170,80,.55);background:radial-gradient(120% 140% at 30% 10%,#8a4a1f,#4a2410 55%,#2a140a)}
+.strip .roll span::after{content:attr(data-n);position:absolute;right:12px;bottom:-9px;font:700 8px 'Courier Prime',monospace;letter-spacing:.14em;color:#e79a3c;text-shadow:none;z-index:1}
+.find{margin:30px 0 12px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}

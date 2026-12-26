@@ -11,6 +11,16 @@ const SITE = {
   email: 'bakibillahedits@gmail.com',
   drive: 'https://drive.google.com/drive/folders/1QYq3rYYHDUI9JHAKIQQcZIDWpC-HP3Kp',
 
+  // Your profiles. Paste the full link between the quotes. An empty one is not shown.
+  profiles: {
+    Fiverr: 'https://www.fiverr.com/bakibillahedits',
+    Upwork: '',
+    'Freelancer.com': '',
+    YouTube: '',
+    Facebook: '',
+    Instagram: ''
+  },
+
   // About section
   about: [
     "I'm Baki Billah, a video editor and motion designer from Bangladesh. I've been editing for 2 years. I edit reels, YouTube videos and product promos, and I also make motion graphics, AI video and logo animations.",

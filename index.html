@@ -60,27 +60,27 @@
   <b><i class="rec"></i>Baki Billah Edits</b>
   <div class="links">
     <a href="#reels">Work</a><a href="#prices">Pricing</a><a href="#about">About</a>
-    <button id="sound" aria-pressed="false">Sound off</button>
     <a class="btn main" href="#contact">Hire me</a>
   </div>
 </nav>
 
 <header class="wrap" id="top">
   <p class="eyebrow">Video editor and motion designer</p><h1>Raw footage in.<br><span>Finished video out.</span></h1>
-  <p class="lead">Press the button and watch a raw clip get edited in five seconds.</p>
+  <p class="lead">Press the button and watch a raw clip get edited, step by step.</p>
   <div class="monitor glass">
     <div class="bar"><i></i><i></i><i></i><span id="status">raw_take_01.mp4</span><span id="tc">00:00:00</span></div>
-    <canvas id="stage" width="960" height="540" aria-label="Demo of a raw clip being edited"></canvas>
+    <canvas id="stage" width="1280" height="720" aria-label="A short documentary about the Colosseum being edited from a raw clip"></canvas>
     <div class="timeline" aria-hidden="true">
       <div class="track v"><u style="--w:22"></u><u class="bad" style="--w:9"></u><u style="--w:31"></u><u class="bad" style="--w:7"></u><u style="--w:31"></u></div>
       <div class="track a" id="wave"></div>
       <div id="head"></div>
     </div>
     <div class="tools">
-      <ol id="steps"><li>Cut</li><li>Colour</li><li>Zoom</li><li>Captions</li><li>Graphics</li></ol>
-      <button class="btn main" id="edit">Edit this video</button>
+      <ol id="steps"><li>Cut</li><li>Colour</li><li>Zoom</li><li>Titles</li><li>Graphics</li></ol>
+      <span class="acts"><button class="btn main" id="edit">Edit this video</button></span>
     </div>
-  </div>
+    <p class="note">Demo made for this website with public domain images from Wikimedia Commons and free footage from Pexels. Not client work.</p>
+</div>
 </header>
 
 <div class="strip" aria-hidden="true"><div class="roll" id="roll"></div></div>
@@ -94,7 +94,8 @@
     <div class="handle" id="handle"></div>
     <input type="range" id="range" min="0" max="100" value="50" aria-label="Compare before and after">
   </div>
-  <p class="note">Illustration made for this page, not client footage.</p>
+  <p class="more"><button class="btn ghost" id="cplay" type="button">Play from the start</button></p>
+  <p class="note">Demo made for this website with stock footage from Mixkit. Not client work.</p>
 </section>
 
 <section class="wrap" id="reels">
@@ -118,13 +119,13 @@
   <div class="tickets">
     <article class="tix rv"><div class="paper"><div class="side"><span>ADMIT ONE</span><small>A0000120</small></div><span class="stars l" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="body"><svg class="ico" viewBox="0 0 120 80" aria-hidden="true"><rect x="40" y="3" width="40" height="74" rx="8"/><path d="M53 10h14"/><path class="accent" d="M52 29l20 12-20 12z"/><text x="86" y="44">9:16</text></svg><h3>Reel or Short</h3><ul><li>Cuts and pacing</li><li>Captions</li><li>Music and sound effects</li><li>Vertical 9:16 export</li></ul><div class="foot"><span>Usually 1 to 2 days</span><span class="price">$20</span><button data-pick="reel">Book this</button></div><i class="bars"></i></div><span class="stars r" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="side right"><span>EDIT TICKET</span><small>BAKI BILLAH</small></div></div></article>
     <article class="tix rv"><div class="paper"><div class="side"><span>ADMIT ONE</span><small>B0000245</small></div><span class="stars l" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="body"><svg class="ico" viewBox="0 0 120 80" aria-hidden="true"><path d="M14 62C40 62 40 18 62 18s22 30 44 30"/><path d="M40 18h44" stroke-width="2"/><circle class="fill" cx="40" cy="18" r="4"/><circle class="fill" cx="84" cy="18" r="4"/><path class="accent" d="M14 52l10 10-10 10-10-10zM62 8l10 10-10 10-10-10zM106 38l10 10-10 10-10-10z"/><path d="M40 72h44" stroke-width="2" stroke-dasharray="2 6"/></svg><h3>Motion Graphics Reel</h3><ul><li>Everything in the Reel ticket</li><li>Animated titles and text</li><li>After Effects graphics</li><li>Sound design</li></ul><div class="foot"><span>Usually 2 to 3 days</span><span class="price">$45</span><button data-pick="motion">Book this</button></div><i class="bars"></i></div><span class="stars r" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="side right"><span>EDIT TICKET</span><small>BAKI BILLAH</small></div></div></article>
-    <article class="tix rv"><div class="paper"><div class="side"><span>ADMIT ONE</span><small>C0000380</small></div><span class="stars l" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="body"><svg class="ico" viewBox="0 0 120 80" aria-hidden="true"><rect x="12" y="5" width="96" height="70" rx="10"/><rect class="accent" x="44" y="18" width="32" height="24" rx="7"/><path d="M55 24l12 6-12 6z" fill="#e6d5ae" stroke="none"/><path d="M24 60h72" stroke-width="3"/><path d="M24 60h30" stroke-width="6"/><circle class="fill" cx="55" cy="60" r="6"/></svg><h3>YouTube Video</h3><ul><li>Up to 10 minutes</li><li>Talking head or story edit</li><li>Captions on key moments</li><li>Music and sound</li></ul><div class="foot"><span>Date agreed before I start</span><span class="price">$80</span><button data-pick="youtube">Book this</button></div><i class="bars"></i></div><span class="stars r" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="side right"><span>EDIT TICKET</span><small>BAKI BILLAH</small></div></div></article>
+    <article class="tix rv"><div class="paper"><div class="side"><span>ADMIT ONE</span><small>C0000380</small></div><span class="stars l" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="body"><svg class="ico" viewBox="0 0 120 80" aria-hidden="true"><rect x="12" y="5" width="96" height="70" rx="10"/><rect class="accent" x="44" y="18" width="32" height="24" rx="7"/><path d="M55 24l12 6-12 6z" fill="#e6d5ae" stroke="none"/><path d="M24 60h72" stroke-width="3"/><path d="M24 60h30" stroke-width="6"/><circle class="fill" cx="55" cy="60" r="6"/></svg><h3>YouTube Video</h3><ul><li>Finished video 10 minutes or shorter</li><li>Talking head or story edit</li><li>Captions on key moments</li><li>Music and sound</li></ul><div class="foot"><span>Date agreed before I start</span><span class="price">$80</span><button data-pick="youtube">Book this</button></div><i class="bars"></i></div><span class="stars r" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="side right"><span>EDIT TICKET</span><small>BAKI BILLAH</small></div></div></article>
   </div>
 
   <div class="builder glass rv" id="builder">
     <div>
       <h3>Build your own package</h3>
-      <p class="hint">Choose what you need. The ticket updates as you go.</p>
+      <p class="hint">Choose what you need. The ticket updates as you go. Prices are in US dollars and are starting prices.</p>
       <label class="lab">Type of video</label>
       <div class="opts" id="types"></div>
       <label class="lab">How many videos</label>
@@ -164,6 +165,10 @@
       <a class="btn main" href="https://wa.me/8801303946873" target="_blank" rel="noopener">WhatsApp +880 1303-946873</a>
       <a class="btn ghost" href="mailto:bakibillahedits@gmail.com">bakibillahedits@gmail.com</a>
     </div>
+    <div id="find">
+      <p class="find">Find me on</p>
+      <div class="cta" id="profiles"><a class="btn ghost" href="https://www.fiverr.com/bakibillahedits" target="_blank" rel="noopener">Fiverr</a></div>
+    </div>
   </div>
 </section>
 
@@ -177,6 +182,7 @@
 <script src="content.js"></script>
 <script src="app.js"></script>
 <script src="hall.js"></script>
+<script src="demo.js"></script>
 <script src="edit.js"></script>
 <script src="cut.js"></script>
 </body>
