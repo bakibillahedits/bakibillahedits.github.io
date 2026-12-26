@@ -59,6 +59,7 @@ REELS.forEach((r, i) => {
   $(r.tall ? '#phones' : '#screens').append(b);
 });
 [['#phones', 0], ['#screens', 1]].forEach(([id]) => { const box = $(id); if (!box.children.length) { box.previousElementSibling.remove(); box.remove(); } });
+if (!REELS.length) $('#reels .sub').textContent = 'My samples are in the Drive folder below.';
 player.onclose = () => { $('#vbox').innerHTML = ''; };
 player.onclick = e => { if (e.target === player) player.close(); };
 /* ---------- print your own ticket ---------- */
