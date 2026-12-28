@@ -5,7 +5,7 @@ const WA = S ? S.whatsapp : '8801303946873';
 const MAIL = S ? S.email : 'bakibillahedits@gmail.com';
 const ytId = link => { const m = String(link || '').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : /^[\w-]{11}$/.test(link) ? link : ''; };
 const onMyPc = ['localhost', '127.0.0.1', ''].includes(location.hostname);
-const REELS = (S ? S.videos : []).map(v => ({ ...v, id: ytId(v.link) })).filter(v => v.id || onMyPc);
+const REELS = (S ? S.videos : []).map(v => ({ ...v, id: ytId(v.link) })).filter(v => v.file || v.id || onMyPc);
 if (S) {
   document.querySelectorAll('#about .about > div:last-child > p').forEach((p, i) => { if (S.about[i]) p.textContent = S.about[i]; });
   $('#about .chips').replaceChildren(...S.tools.map(t => Object.assign(document.createElement('li'), { textContent: t })));
@@ -39,15 +39,38 @@ if (!lite) requestAnimationFrame(floatDust);
 const player = $('#player');
 function openVideo(r) {
   $('#vtitle').textContent = r.title;
-  $('#vbox').innerHTML = r.id
-    ? `<iframe class="${r.tall ? 'tall' : ''}" src="https://www.youtube-nocookie.com/embed/${r.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${r.title}"></iframe>`
+  if (r.file) playFile(r);
+  else $('#vbox').innerHTML = r.id
+    ? `<iframe class="${r.tall ? 'tall' : ''}" src="https://www.youtube-nocookie.com/embed/${r.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${r.title}"></iframe>`
     : '<p>This video will be added soon.</p>';
   player.showModal();
+}
+// a plain player: tap to play or pause, a thin line to seek, sound and full screen
+function playFile(r) {
+  $('#vbox').innerHTML = `<div class="vp wait"><video class="${r.tall ? 'tall' : 'wide'}" src="${r.file}.mp4" poster="${r.file}.jpg" preload="auto" autoplay playsinline></video><i class="big"></i><div class="ui"><div class="seek"><u><s></s></u></div><button type="button" class="snd">SOUND ON</button><button type="button" class="fs" aria-label="Full screen">&#x26F6;</button></div></div>`;
+  const box = $('#vbox .vp'), v = box.querySelector('video'), bar = box.querySelector('s'), seek = box.querySelector('.seek'), snd = box.querySelector('.snd');
+  let timer;
+  const wake = () => { box.classList.remove('idle'); clearTimeout(timer); timer = setTimeout(() => box.classList.add('idle'), 2200); };
+  const toggle = () => v.paused ? v.play().catch(() => {}) : v.pause();
+  v.onclick = () => { toggle(); wake(); };
+  v.onplay = () => box.classList.remove('paused');
+  v.onpause = () => box.classList.add('paused');
+  v.onwaiting = () => box.classList.add('wait');
+  v.onplaying = v.oncanplay = () => box.classList.remove('wait');
+  v.ontimeupdate = () => { bar.style.transform = `scaleX(${v.currentTime / v.duration || 0})`; };
+  v.onended = () => box.classList.add('paused');
+  const go = e => { const b = seek.getBoundingClientRect(); if (v.duration) v.currentTime = v.duration * Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)); wake(); };
+  seek.onpointerdown = e => { seek.setPointerCapture(e.pointerId); go(e); };
+  seek.onpointermove = e => { if (e.buttons) go(e); };
+  snd.onclick = () => { v.muted = !v.muted; snd.textContent = v.muted ? 'SOUND OFF' : 'SOUND ON'; };
+  box.querySelector('.fs').onclick = () => (box.requestFullscreen || (() => v.webkitEnterFullscreen && v.webkitEnterFullscreen())).call(box);
+  box.onpointermove = wake; wake();
+  v.play().catch(() => box.classList.add('paused'));
 }
 REELS.forEach((r, i) => {
   const b = document.createElement('button');
   b.className = `work tint${i % 8} ${r.tall ? 'tall' : 'wide'}`;
-  if (r.id) b.style.backgroundImage = `url(https://i.ytimg.com/vi/${r.id}/hqdefault.jpg)`;
+  if (r.file) b.style.backgroundImage = `url(${r.file}.jpg)`; else if (r.id) b.style.backgroundImage = `url(https://i.ytimg.com/vi/${r.id}/hqdefault.jpg)`;
   b.innerHTML = `<i>&#9654;</i><span><b>${r.title}</b><small>${r.cat}${r.tall ? ', 9:16' : ''}</small></span>`;
   b.onclick = () => openVideo(r);
   $(r.tall ? '#phones' : '#screens').append(b);

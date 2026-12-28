@@ -7,8 +7,6 @@ if (lite) document.documentElement.classList.add('lite');
 function flash() { const f = $('#flash'); if (still) return; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 
 /* the two video demos are in demo.js */
-const wave = $('#wave');
-for (let i = 0; i < 70; i++) { const s = document.createElement('s'); s.style.setProperty('--h', (20 + Math.abs(Math.sin(i * 1.7) * 80)) + '%'); wave.append(s); }
 $('#range').oninput = e => { $('#before').style.clipPath = `inset(0 ${100 - e.target.value}% 0 0)`; $('#handle').style.left = e.target.value + '%'; };
 
 /* film strip */

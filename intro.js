@@ -19,7 +19,7 @@ const io = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 
 const fly = x => { x = clamp(x); return x < .5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2; };
 const mix = (a, b, k) => a + (b - a) * k;
 const load = src => { const i = new Image(); i.src = src; return i; };
-const still_ = load('demo-graded.jpg');
+const still_ = load('intro-city.jpg');
 const sine = x => .5 - .5 * Math.cos(Math.PI * clamp(x));
 let W = 0, H = 0, D = 1, t = 0, last = 0, splitting = false, clean = false, target = null, arrived = false, done = false;
 
@@ -89,7 +89,7 @@ function draw() {
   const cutPoint = [cx, track.V1[0] + track.V1[1] / 2];
 
   // camera: a gentle push towards the cut
-  const k = io((t - ZOOM) / (CUT - ZOOM - .1)), z = mix(1, W < 760 ? 1.28 : 1.18, k);
+  const k = io((t - ZOOM) / (CUT - ZOOM - .1)), z = mix(1, W < 760 ? 1.08 : 1.18, k);
   c.save(); target = cutPoint;   // zoom is centred here, so it is also its place on screen
   c.translate(cutPoint[0], cutPoint[1]); c.scale(z, z); c.translate(-cutPoint[0], -cutPoint[1]);
   c.globalAlpha = enter;
@@ -160,7 +160,7 @@ function draw() {
   clip('V1', 0, 1, '#4b6fb5', '#9bbcff', 2, (a, b, y, h) => {
     const th = h - 16, tw = th * 16 / 9;
     for (let px = a; px < b; px += tw + 2) picture(still_, px, y + 16, tw, th);
-    text('raw_take_01.mp4', a + 8, y + 9, 10, '#fff', 600);
+    text('new_york_01.mp4', a + 8, y + 9, 10, '#fff', 600);
   });
   clip('A1', 0, 1, '#1f6b50', '#57d6a4', 3, waves('#7fe8bd', 1));
   clip('A2', .08, .92, '#1d5a66', '#56c4d8', 4, waves('#8fdcec', .7));

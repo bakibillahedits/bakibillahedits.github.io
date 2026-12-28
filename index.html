@@ -9,8 +9,8 @@
 <meta property="og:description" content="Reels, YouTube videos and motion graphics edited by Baki Billah.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101318'/%3E%3Cpath d='M11 8l14 8-14 8z' fill='%23ff8a45'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Bebas+Neue&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="demo-graded.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Bebas+Neue&family=Courier+Prime:wght@700&family=Cinzel:wght@900&family=IM+Fell+English&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="intro-city.jpg">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="cinema.css">
 <link rel="stylesheet" href="edit.css">
@@ -53,17 +53,12 @@
 
 <header class="wrap" id="top">
   <p class="eyebrow">Video editor and motion designer</p><h1>Raw footage in.<br><span>Finished video out.</span></h1>
-  <p class="lead">Press the button and watch a raw clip get edited, step by step.</p>
+  <p class="lead">Watch a raw clip get edited, step by step.</p>
   <div class="monitor glass">
-    <div class="bar"><i></i><i></i><i></i><span id="status">raw_take_01.mp4</span><span id="tc">00:00:00</span></div>
-    <canvas id="stage" width="1280" height="720" aria-label="A short documentary about the Colosseum being edited from a raw clip"></canvas>
-    <div class="timeline" aria-hidden="true">
-      <div class="track v"><u style="--w:22"></u><u class="bad" style="--w:9"></u><u style="--w:31"></u><u class="bad" style="--w:7"></u><u style="--w:31"></u></div>
-      <div class="track a" id="wave"></div>
-      <div id="head"></div>
-    </div>
+    <div class="bar"><i></i><i></i><i></i><span id="status">engraving.jpg</span><span id="tc">00:00:00</span></div>
+    <canvas id="stage" width="1280" height="720" aria-label="An old engraving of the Colosseum being edited into the opening of a short documentary"></canvas>
     <div class="tools">
-      <ol id="steps"><li>Cut</li><li>Colour</li><li>Zoom</li><li>Titles</li><li>Graphics</li></ol>
+      <ol id="steps"><li>Cut</li><li>Colour</li><li>Caption</li><li>Motion</li><li>Smooth</li><li>Export</li></ol>
       <span class="acts"><button class="btn main" id="edit">Edit this video</button></span>
     </div>
     <p class="note">Demo made for this website with public domain images from Wikimedia Commons and free footage from Pexels. Not client work.</p>
@@ -78,6 +73,7 @@
   <div class="compare glass rv">
     <canvas id="after" width="960" height="540"></canvas>
     <canvas id="before" width="960" height="540"></canvas>
+    <span class="tag left" aria-hidden="true">BEFORE</span><span class="tag right" aria-hidden="true">AFTER</span>
     <div class="handle" id="handle"></div>
     <input type="range" id="range" min="0" max="100" value="50" aria-label="Compare before and after">
   </div>
@@ -176,6 +172,7 @@
 <script src="app.js"></script>
 <script src="hall.js"></script>
 <script src="demo.js"></script>
+<script src="autoedit.js"></script>
 <script src="edit.js"></script>
 <script src="cut.js"></script>
 <script src="intro.js"></script>

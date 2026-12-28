@@ -44,13 +44,17 @@ const SITE = {
   // tall: false = wide video
   // A video with an empty link is hidden on the live website.
   videos: [
-    { title: 'Reel 01',      cat: 'Reel',    link: '', tall: true },
-    { title: 'Reel 02',      cat: 'Reel',    link: '', tall: true },
-    { title: 'Reel 03',      cat: 'Reel',    link: '', tall: true },
-    { title: 'Motion 01',    cat: 'Motion',  link: '', tall: true },
-    { title: 'Long edit 01', cat: 'YouTube', link: '', tall: false },
-    { title: 'Long edit 02', cat: 'YouTube', link: '', tall: false },
-    { title: 'Motion 02',    cat: 'Motion',  link: '', tall: false },
-    { title: 'Promo 01',     cat: 'Promo',   link: '', tall: false }
+    // English videos first: most visitors are from abroad.
+    // file: the name of a video and picture in this folder (name.mp4 and name.jpg).
+    // A YouTube video also works: use link: '...' instead of file.
+    { title: 'Health podcast reel',            cat: 'Reel',    file: 'v-podcast',  tall: true },
+    { title: 'Roofing company promo',          cat: 'Reel',    file: 'v-roofing',  tall: true },
+    { title: 'Business promo reel',            cat: 'Reel',    file: 'v-zovapex',  tall: true },
+    { title: 'Same clip, different edit',      cat: 'Reel',    file: 'v-sameclip', tall: true },
+    { title: 'Talking head: before and after', cat: 'Reel',    file: 'v-howiedit', tall: true },
+    { title: 'Talking head edit',              cat: 'Reel',    file: 'v-talking',  tall: true },
+    { title: 'School brand reel (Bangla)',     cat: 'Reel',    file: 'v-edulys',   tall: true },
+    { title: 'SaaS promo teaser',              cat: 'Promo',   file: 'v-saas',     tall: false },
+    { title: 'Dengue in Bangladesh (Bangla)',  cat: 'YouTube', file: 'v-dengue',   tall: false }
   ]
 };
