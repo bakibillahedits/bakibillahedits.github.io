@@ -48,8 +48,6 @@ const SITE = {
     { title: 'Health podcast reel',            cat: 'Reel',    file: 'v-podcast',  tall: true,  note: 'Practice edit' },
     { title: 'Roofing company promo',          cat: 'Reel',    file: 'v-roofing',  tall: true },
     { title: 'Business promo reel',            cat: 'Reel',    file: 'v-zovapex',  tall: true },
-    { title: 'Same clip, different edit',      cat: 'Reel',    file: 'v-sameclip', tall: true },
-    { title: 'Talking head: before and after', cat: 'Reel',    file: 'v-howiedit', tall: true },
     { title: 'Talking head edit',              cat: 'Reel',    file: 'v-talking',  tall: true },
     { title: 'School brand reel (Bangla)',     cat: 'Reel',    file: 'v-edulys',   tall: true },
     { title: 'Tea brand product video',        cat: 'Reel',    file: 'v-tea',      tall: true },
