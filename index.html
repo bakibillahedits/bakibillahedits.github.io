@@ -8,6 +8,9 @@
 <meta property="og:title" content="Baki Billah Edits | Video Editor and Motion Designer">
 <meta property="og:description" content="Reels, YouTube videos and motion graphics edited by Baki Billah.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://bakibillahedits.github.io/">
+<meta property="og:image" content="https://bakibillahedits.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101318'/%3E%3Cpath d='M11 8l14 8-14 8z' fill='%23ff8a45'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Bebas+Neue&family=Courier+Prime:wght@700&family=Cinzel:wght@900&family=IM+Fell+English&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="intro-city.jpg">
@@ -53,7 +56,8 @@
 
 <header class="wrap" id="top">
   <p class="eyebrow">Video editor and motion designer</p><h1>Raw footage in.<br><span>Finished video out.</span></h1>
-  <p class="lead">Watch a raw clip get edited, step by step.</p>
+  <p class="lead">I edit reels, YouTube videos and product promos. Watch a raw clip get edited, step by step.</p>
+  <div class="who"><img src="face.jpg" alt="" width="46" height="46"><span><b>Baki Billah</b><small>Video editor from Bangladesh</small></span><a class="btn main" href="#reels">See my work</a><a class="btn ghost" href="#contact">Get a quote</a></div>
   <div class="monitor glass">
     <div class="bar"><i></i><i></i><i></i><span id="status">engraving.jpg</span><span id="tc">00:00:00</span></div>
     <canvas id="stage" width="1280" height="720" aria-label="An old engraving of the Colosseum being edited into the opening of a short documentary"></canvas>
@@ -66,20 +70,6 @@
 </header>
 
 <div class="strip" aria-hidden="true"><div class="roll" id="roll"></div></div>
-
-<section class="wrap" id="compare">
-  <p class="eyebrow rv">Before and after</p><h2 class="rv">What editing changes</h2>
-  <p class="sub rv">Drag the handle. The left side is raw, the right side is edited.</p>
-  <div class="compare glass rv">
-    <canvas id="after" width="960" height="540"></canvas>
-    <canvas id="before" width="960" height="540"></canvas>
-    <span class="tag left" aria-hidden="true">BEFORE</span><span class="tag right" aria-hidden="true">AFTER</span>
-    <div class="handle" id="handle"></div>
-    <input type="range" id="range" min="0" max="100" value="50" aria-label="Compare before and after">
-  </div>
-  <p class="more"><button class="btn ghost" id="cplay" type="button">Play from the start</button></p>
-  <p class="note">Demo made for this website with stock footage from Mixkit. Not client work.</p>
-</section>
 
 <section class="wrap" id="reels">
   <p class="eyebrow rv">Selected work</p>
@@ -96,14 +86,30 @@
     <form method="dialog"><button class="btn ghost">Close</button></form>
   </dialog>
 </section>
+<section class="wrap" id="compare">
+  <p class="eyebrow rv">Before and after</p><h2 class="rv">What editing changes</h2>
+  <p class="sub rv">Drag the handle. The left side is raw, the right side is edited.</p>
+  <div class="compare glass rv">
+    <canvas id="after" width="960" height="540"></canvas>
+    <canvas id="before" width="960" height="540"></canvas>
+    <span class="tag left" aria-hidden="true">BEFORE</span><span class="tag right" aria-hidden="true">AFTER</span>
+    <div class="handle" id="handle"></div>
+    <input type="range" id="range" min="0" max="100" value="50" aria-label="Compare before and after">
+  </div>
+  <p class="more"><button class="btn ghost" id="cplay" type="button">Play from the start</button></p>
+  <p class="note">Demo made for this website with stock footage from Mixkit. Not client work.</p>
+</section>
+
 <section class="wrap" id="prices">
-  <p class="eyebrow rv">Pricing</p><h2 class="rv">Pick your ticket</h2>
+  <p class="eyebrow rv">Pricing</p><h2 class="rv">Pick your package</h2>
   <p class="sub rv">These are starting prices. I confirm the exact price and date before I begin.</p>
   <div class="tickets">
-    <article class="tix rv"><div class="paper"><div class="side"><span>ADMIT ONE</span><small>A0000120</small></div><span class="stars l" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="body"><svg class="ico" viewBox="0 0 120 80" aria-hidden="true"><rect x="40" y="3" width="40" height="74" rx="8"/><path d="M53 10h14"/><path class="accent" d="M52 29l20 12-20 12z"/><text x="86" y="44">9:16</text></svg><h3>Reel or Short</h3><ul><li>Cuts and pacing</li><li>Captions</li><li>Music and sound effects</li><li>Vertical 9:16 export</li></ul><div class="foot"><span>Usually 1 to 2 days</span><span class="price">$20</span><button data-pick="reel">Book this</button></div><i class="bars"></i></div><span class="stars r" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="side right"><span>EDIT TICKET</span><small>BAKI BILLAH</small></div></div></article>
-    <article class="tix rv"><div class="paper"><div class="side"><span>ADMIT ONE</span><small>B0000245</small></div><span class="stars l" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="body"><svg class="ico" viewBox="0 0 120 80" aria-hidden="true"><path d="M14 62C40 62 40 18 62 18s22 30 44 30"/><path d="M40 18h44" stroke-width="2"/><circle class="fill" cx="40" cy="18" r="4"/><circle class="fill" cx="84" cy="18" r="4"/><path class="accent" d="M14 52l10 10-10 10-10-10zM62 8l10 10-10 10-10-10zM106 38l10 10-10 10-10-10z"/><path d="M40 72h44" stroke-width="2" stroke-dasharray="2 6"/></svg><h3>Motion Graphics Reel</h3><ul><li>Everything in the Reel ticket</li><li>Animated titles and text</li><li>After Effects graphics</li><li>Sound design</li></ul><div class="foot"><span>Usually 2 to 3 days</span><span class="price">$45</span><button data-pick="motion">Book this</button></div><i class="bars"></i></div><span class="stars r" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="side right"><span>EDIT TICKET</span><small>BAKI BILLAH</small></div></div></article>
-    <article class="tix rv"><div class="paper"><div class="side"><span>ADMIT ONE</span><small>C0000380</small></div><span class="stars l" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="body"><svg class="ico" viewBox="0 0 120 80" aria-hidden="true"><rect x="12" y="5" width="96" height="70" rx="10"/><rect class="accent" x="44" y="18" width="32" height="24" rx="7"/><path d="M55 24l12 6-12 6z" fill="#e6d5ae" stroke="none"/><path d="M24 60h72" stroke-width="3"/><path d="M24 60h30" stroke-width="6"/><circle class="fill" cx="55" cy="60" r="6"/></svg><h3>YouTube Video</h3><ul><li>Finished video 10 minutes or shorter</li><li>Talking head or story edit</li><li>Captions on key moments</li><li>Music and sound</li></ul><div class="foot"><span>Date agreed before I start</span><span class="price">$80</span><button data-pick="youtube">Book this</button></div><i class="bars"></i></div><span class="stars r" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="side right"><span>EDIT TICKET</span><small>BAKI BILLAH</small></div></div></article>
+    <article class="tix rv"><div class="paper"><div class="side"><span>ADMIT ONE</span><small>A0000120</small></div><span class="stars l" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="body"><svg class="ico" viewBox="0 0 120 80" aria-hidden="true"><rect x="40" y="3" width="40" height="74" rx="8"/><path d="M53 10h14"/><path class="accent" d="M52 29l20 12-20 12z"/><text x="86" y="44">9:16</text></svg><h3>Basic</h3><ul><li>Up to 60 seconds</li><li>Clean cuts and transitions</li><li>B-roll</li><li>Simple titles and subtitles</li><li>1 revision</li></ul><div class="foot"><span>1 to 2 day delivery</span><span class="price">$25</span><button data-pick="basic">Book this</button></div><i class="bars"></i></div><span class="stars r" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="side right"><span>EDIT TICKET</span><small>BAKI BILLAH</small></div></div></article>
+    <article class="tix rv"><div class="paper"><div class="side"><span>ADMIT ONE</span><small>B0000245</small></div><span class="stars l" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="body"><svg class="ico" viewBox="0 0 120 80" aria-hidden="true"><path d="M14 62C40 62 40 18 62 18s22 30 44 30"/><path d="M40 18h44" stroke-width="2"/><circle class="fill" cx="40" cy="18" r="4"/><circle class="fill" cx="84" cy="18" r="4"/><path class="accent" d="M14 52l10 10-10 10-10-10zM62 8l10 10-10 10-10-10zM106 38l10 10-10 10-10-10z"/><path d="M40 72h44" stroke-width="2" stroke-dasharray="2 6"/></svg><h3>Standard</h3><ul><li>Up to 2 minutes</li><li>Colour correction and grade</li><li>Sound effects and music mix</li><li>Motion text and captions</li><li>Stock footage</li><li>2 revisions</li></ul><div class="foot"><span>2 to 3 day delivery</span><span class="price">$50</span><button data-pick="standard">Book this</button></div><i class="bars"></i></div><span class="stars r" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="side right"><span>EDIT TICKET</span><small>BAKI BILLAH</small></div></div></article>
+    <article class="tix rv"><div class="paper"><div class="side"><span>ADMIT ONE</span><small>C0000380</small></div><span class="stars l" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="body"><svg class="ico" viewBox="0 0 120 80" aria-hidden="true"><rect x="12" y="5" width="96" height="70" rx="10"/><rect class="accent" x="44" y="18" width="32" height="24" rx="7"/><path d="M55 24l12 6-12 6z" fill="#e6d5ae" stroke="none"/><path d="M24 60h72" stroke-width="3"/><path d="M24 60h30" stroke-width="6"/><circle class="fill" cx="55" cy="60" r="6"/></svg><h3>Premium</h3><ul><li>Up to 5 minutes</li><li>Full cinematic edit</li><li>Premium colour grade</li><li>Sound design and mix</li><li>2D and 3D animation</li><li>Hooks and mockups</li><li>3 revisions</li></ul><div class="foot"><span>3 to 5 day delivery</span><span class="price">$100</span><button data-pick="premium">Book this</button></div><i class="bars"></i></div><span class="stars r" aria-hidden="true"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><div class="side right"><span>EDIT TICKET</span><small>BAKI BILLAH</small></div></div></article>
   </div>
+
+  <p class="custom rv">Need a long-form or custom project? <a href="#contact">Contact me for a custom offer.</a></p>
 
   <div class="builder glass rv" id="builder">
     <div>
@@ -128,20 +134,20 @@
 
 <section class="wrap" id="about">
   <div class="about glass rv">
-    <div class="polaroid" id="photo"><div class="ph"><img src="photo.jpg" alt="Baki Billah" onerror="this.remove()"><span>BB</span></div><p>the editor</p></div>
+    <div class="polaroid" id="photo"><div class="ph"><img src="photo.jpg" alt="Baki Billah" onerror="this.remove()"><span>BB</span></div><p>Baki Billah</p></div>
     <div>
       <h2>Behind the cut</h2>
       <p>I'm Baki Billah, a video editor and motion designer from Bangladesh. I've been editing for 2 years. I edit reels, YouTube videos and product promos, and I also make motion graphics, AI video and logo animations.</p>
       <p>I am more comfortable writing English than speaking it, so I take briefs and feedback in writing. You also get a clear record of every change.</p>
       <ul class="chips"><li>Premiere Pro</li><li>After Effects</li><li>DaVinci Resolve</li><li>CapCut</li></ul>
-      <button class="btn ghost" id="snap">Take a snapshot</button>
+
     </div>
   </div>
 </section>
 
 <section class="wrap" id="contact">
   <div class="end rv">
-    <p class="fin">To be continued</p>
+    <p class="fin">Let's work together</p>
     <h2>The next scene is <span>your video.</span></h2>
     <p class="sub">Send me the footage, one video you like, and your deadline.</p>
     <ol class="how3">
@@ -161,12 +167,6 @@
   </div>
 </section>
 
-<div class="grade glass" role="group" aria-label="Page colour grade">
-  <span>Grade this page</span>
-  <button data-g="" class="g0" aria-label="Cinema" aria-pressed="true"></button>
-  <button data-g="teal" class="g1" aria-label="Teal" aria-pressed="false"></button>
-  <button data-g="day" class="g2" aria-label="Daylight" aria-pressed="false"></button>
-</div>
 <div id="progress"></div>
 <script src="content.js"></script>
 <script src="app.js"></script>

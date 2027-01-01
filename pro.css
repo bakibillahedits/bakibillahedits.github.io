@@ -200,3 +200,18 @@ html.lite #full{display:none}
 .vp.wait .seek u::after{content:"";position:absolute;top:0;bottom:0;width:30%;background:rgba(255,255,255,.55);animation:slide 1s linear infinite}
 @keyframes slide{from{left:-30%}to{left:100%}}
 .vp .ui button{background:none;border:0;color:#fff;font:600 11px Poppins,sans-serif;cursor:pointer;padding:4px;line-height:1.4;letter-spacing:.04em}
+
+/* name, face and two buttons under the headline */
+.who{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:0 auto 28px}
+.who img{border-radius:50%;border:2px solid rgba(255,255,255,.3)}
+.who span{display:grid;text-align:left;line-height:1.35;margin-right:8px}
+.who small{opacity:.7;font-size:12px}
+.who .btn{text-decoration:none}
+.btn,.prof,.tix button{transition:transform .18s ease}
+.btn:hover,.prof:hover{transform:translateY(-2px)}
+.btn:active,.prof:active,.tix button:active{transform:scale(.95)}
+.custom{text-align:center;margin:22px auto;opacity:.85}
+.custom a{color:inherit;font-weight:600}
+.prof.p-youtube i{background:#f00}.prof.p-facebook i{background:#1877f2}.prof.p-instagram i{background:#d62976}.prof.p-x i{background:#000}.prof.p-upwork i{background:#6fda44;color:#0b2a00}
+.about .polaroid p{color:#14161c;font-weight:600;margin:8px 0 2px}
+.work small em{font-style:normal;font-size:9px;opacity:.75;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:0 6px;margin-left:4px;white-space:nowrap}

@@ -1,5 +1,5 @@
 // Bottom timeline: one clip per section, red playhead follows the scroll.
-const parts = [['top', 'Intro'], ['compare', 'Compare'], ['reels', 'Work'], ['prices', 'Pricing'], ['about', 'About'], ['contact', 'Contact']];
+const parts = [['top', 'Intro'], ['reels', 'Work'], ['compare', 'Compare'], ['prices', 'Pricing'], ['about', 'About'], ['contact', 'Contact']];
 const tl = document.createElement('nav');
 tl.className = 'tl'; tl.setAttribute('aria-label', 'Page timeline');
 const head = document.createElement('i'); head.id = 'playhead';

@@ -14,11 +14,11 @@ const SITE = {
   // Your profiles. Paste the full link between the quotes. An empty one is not shown.
   profiles: {
     Fiverr: 'https://www.fiverr.com/bakibillahedits',
-    Upwork: '',
-    'Freelancer.com': '',
-    YouTube: '',
-    Facebook: '',
-    Instagram: ''
+    Upwork: 'https://www.upwork.com/freelancers/~0108b6b307b9e9baba',
+    YouTube: 'https://www.youtube.com/@bakibillah_edits',
+    Facebook: 'https://www.facebook.com/BakiBillahEdits',
+    Instagram: 'https://www.instagram.com/bakibillahedits/',
+    X: 'https://x.com/BakiBillahEdits'
   },
 
   // About section
@@ -29,14 +29,14 @@ const SITE = {
   tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'CapCut'],
 
   // Prices in US dollars
-  prices: { reel: 20, motion: 45, youtube: 80, promo: 60, logo: 30 },
+  prices: { basic: 25, standard: 50, premium: 100 },
   extras: { gfx: 25, grade: 10, cut: 15 },
 
   // Delivery line printed on the three tickets
   delivery: {
-    reel: 'Usually 1 to 2 days',
-    motion: 'Usually 2 to 3 days',
-    youtube: 'Date agreed before I start'
+    basic: '1 to 2 day delivery',
+    standard: '2 to 3 day delivery',
+    premium: '3 to 5 day delivery'
   },
 
   // Videos: paste the YouTube link between the quotes after "link".
@@ -44,17 +44,20 @@ const SITE = {
   // tall: false = wide video
   // A video with an empty link is hidden on the live website.
   videos: [
-    // English videos first: most visitors are from abroad.
-    // file: the name of a video and picture in this folder (name.mp4 and name.jpg).
-    // A YouTube video also works: use link: '...' instead of file.
-    { title: 'Health podcast reel',            cat: 'Reel',    file: 'v-podcast',  tall: true },
+    // note: small text shown on the card, for work that was not for a client
+    { title: 'Health podcast reel',            cat: 'Reel',    file: 'v-podcast',  tall: true,  note: 'Practice edit' },
     { title: 'Roofing company promo',          cat: 'Reel',    file: 'v-roofing',  tall: true },
     { title: 'Business promo reel',            cat: 'Reel',    file: 'v-zovapex',  tall: true },
     { title: 'Same clip, different edit',      cat: 'Reel',    file: 'v-sameclip', tall: true },
     { title: 'Talking head: before and after', cat: 'Reel',    file: 'v-howiedit', tall: true },
     { title: 'Talking head edit',              cat: 'Reel',    file: 'v-talking',  tall: true },
     { title: 'School brand reel (Bangla)',     cat: 'Reel',    file: 'v-edulys',   tall: true },
+    { title: 'Tea brand product video',        cat: 'Reel',    file: 'v-tea',      tall: true },
+    { title: 'NoCents app ad',                 cat: 'Ad',      file: 'v-nocents',  tall: true },
+    { title: 'Emotional story reel',           cat: 'Reel',    file: 'v-quote',    tall: true },
     { title: 'SaaS promo teaser',              cat: 'Promo',   file: 'v-saas',     tall: false },
-    { title: 'Dengue in Bangladesh (Bangla)',  cat: 'YouTube', file: 'v-dengue',   tall: false }
+    { title: 'Dengue in Bangladesh (Bangla)',  cat: 'YouTube', file: 'v-dengue',   tall: false },
+    { title: 'Burger history animation',       cat: 'YouTube animation', file: 'v-burger', tall: false },
+    { title: 'NHL sports promo demo',          cat: 'Promo',   file: 'v-nhl',      tall: false, note: 'Practice edit' }
   ]
 };

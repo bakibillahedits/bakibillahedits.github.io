@@ -13,13 +13,7 @@ $('#range').oninput = e => { $('#before').style.clipPath = `inset(0 ${100 - e.ta
 const names = ['Reels', 'Shorts', 'YouTube videos', 'Motion graphics', 'Product promos', 'AI video', 'Logo animation'];
 $('#roll').innerHTML = [...names, ...names].map((n, i) => `<span data-n="&#9656; ${i % names.length + 1}A">${n}</span>`).join('');
 
-/* snapshot, colour grade, reveal, progress */
-$('#snap').onclick = () => { flash(); const p = $('#photo'); p.classList.remove('develop'); void p.offsetWidth; p.classList.add('develop'); };
-document.querySelectorAll('.grade button').forEach(b => b.onclick = () => {
-  document.body.dataset.g = b.dataset.g;
-  document.querySelectorAll('.grade button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  flash();
-});
+/* reveal on scroll */
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')), { threshold: .1 });
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 

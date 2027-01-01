@@ -16,7 +16,7 @@ if (S) {
   });
   $('#reels .more a').href = S.drive;
   const links = Object.entries(S.profiles || {}).filter(([, url]) => url);
-  if (links.length) $('#profiles').replaceChildren(...links.map(([name, url]) => Object.assign(document.createElement('a'), { href: url, innerHTML: '<i>' + name.slice(0, 2).toLowerCase() + '</i>' + name, target: '_blank', rel: 'noopener', className: 'prof' })));
+  if (links.length) $('#profiles').replaceChildren(...links.map(([name, url]) => Object.assign(document.createElement('a'), { href: url, innerHTML: '<i>' + ({ Fiverr: 'fi', Upwork: 'up', YouTube: '&#9654;', Facebook: 'f', Instagram: 'ig', X: 'X' }[name] || name.slice(0, 2).toLowerCase()) + '</i>' + name, target: '_blank', rel: 'noopener', className: 'prof p-' + name.toLowerCase() })));
   else $('#find').remove();
 }
 /* ---------- light: dust in the beams and a follow spot ---------- */
@@ -71,7 +71,7 @@ REELS.forEach((r, i) => {
   const b = document.createElement('button');
   b.className = `work tint${i % 8} ${r.tall ? 'tall' : 'wide'}`;
   if (r.file) b.style.backgroundImage = `url(${r.file}.jpg)`; else if (r.id) b.style.backgroundImage = `url(https://i.ytimg.com/vi/${r.id}/hqdefault.jpg)`;
-  b.innerHTML = `<i>&#9654;</i><span><b>${r.title}</b><small>${r.cat}${r.tall ? ', 9:16' : ''}</small></span>`;
+  b.innerHTML = `<i>&#9654;</i><span><b>${r.title}</b><small>${r.cat}${r.tall ? ', 9:16' : ''}${r.note ? ' <em>' + r.note + '</em>' : ''}</small></span>`;
   b.onclick = () => openVideo(r);
   $(r.tall ? '#phones' : '#screens').append(b);
 });
@@ -86,11 +86,11 @@ function setMail(a, subject, body) {
 }
 
 /* ---------- print your own ticket ---------- */
-const TYPES = { reel: ['Reel or Short', 20], motion: ['Motion graphics reel', 45], youtube: ['YouTube video, 10 min or shorter', 80], promo: ['Product promo, 60 sec or shorter', 60], logo: ['Logo animation', 30] };
+const TYPES = { basic: ['Basic, up to 60 sec', 25], standard: ['Standard, up to 2 min', 50], premium: ['Premium, up to 5 min', 100] };
 if (S) Object.entries(TYPES).forEach(([k, v]) => v[1] = S.prices[k]);
 const EXTRAS = { gfx: ['Motion graphics', 25], grade: ['Colour grade', 10], cut: ['One vertical cut for Shorts', 15] };
 if (S) Object.entries(EXTRAS).forEach(([k, v]) => v[1] = S.extras[k]);
-const order = { type: 'reel', qty: 1, extras: new Set() };
+const order = { type: 'basic', qty: 1, extras: new Set() };
 function chips(box, data, on, click) {
   box.innerHTML = '';
   Object.entries(data).forEach(([k, [name, price]]) => {
@@ -101,10 +101,9 @@ function chips(box, data, on, click) {
     box.append(b);
   });
 }
+// an extra is offered only when the package does not already include it
 function allowed(k) {
-  if (k === 'gfx') return !['motion', 'logo'].includes(order.type);
-  if (k === 'cut') return ['youtube', 'promo'].includes(order.type);
-  return order.type !== 'logo';
+  return { basic: ['gfx', 'grade'], standard: ['cut'], premium: ['cut'] }[order.type].includes(k);
 }
 function render() {
   [...order.extras].forEach(k => { if (!allowed(k)) order.extras.delete(k); });
@@ -156,7 +155,7 @@ function openBook(k) {
 }
 document.querySelectorAll('[data-pick]').forEach(b => {
   const k = b.dataset.pick;
-  const more = Object.assign(document.createElement('button'), { className: 'extra', textContent: k === 'logo' ? 'Add details' : 'Add extras' });
+  const more = Object.assign(document.createElement('button'), { className: 'extra', textContent: 'Add extras' });
   more.onclick = () => { order.type = k; render(); openStudio(); };
   const two = Object.assign(document.createElement('div'), { className: 'two' });
   b.replaceWith(two); two.append(b, more);
